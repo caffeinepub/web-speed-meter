@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono-Variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark cyberpunk theme — only mode */
+    --background: 0.12 0.018 242;
+    --foreground: 0.93 0.012 230;
+    --card: 0.14 0.025 242;
+    --card-foreground: 0.93 0.012 230;
+    --popover: 0.14 0.025 242;
+    --popover-foreground: 0.93 0.012 230;
+    --primary: 0.85 0.15 200;
+    --primary-foreground: 0.12 0.018 242;
+    --secondary: 0.18 0.03 242;
+    --secondary-foreground: 0.93 0.012 230;
+    --muted: 0.18 0.025 242;
+    --muted-foreground: 0.72 0.022 230;
+    --accent: 0.55 0.28 300;
+    --accent-foreground: 0.95 0.01 300;
+    --destructive: 0.55 0.22 20;
+    --destructive-foreground: 0.95 0.01 20;
+    --border: 0.85 0.15 200 / 0.2;
+    --input: 0.18 0.03 242;
+    --ring: 0.85 0.15 200;
+    --radius: 0.5rem;
+    /* Brand tokens */
+    --cyan: 0.85 0.15 200;
+    --magenta: 0.55 0.28 300;
+    --panel: 0.14 0.025 242;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    height: 100%;
+  }
+
+  #root {
+    height: 100%;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 8px oklch(0.85 0.15 200 / 0.9), 0 0 20px
+      oklch(0.85 0.15 200 / 0.5), 0 0 40px oklch(0.85 0.15 200 / 0.3);
+  }
+
+  .text-glow-magenta {
+    text-shadow: 0 0 8px oklch(0.55 0.28 300 / 0.9), 0 0 20px
+      oklch(0.55 0.28 300 / 0.5);
+  }
+
+  .border-glow-cyan {
+    border: 1px solid oklch(0.85 0.15 200 / 0.4);
+    box-shadow: 0 0 0 1px oklch(0.85 0.15 200 / 0.15), 0 0 24px
+      oklch(0.85 0.15 200 / 0.1), inset 0 0 24px oklch(0.85 0.15 200 / 0.04);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(0.85 0.15 200 / 0.3);
+    border-radius: 2px;
+  }
+}
